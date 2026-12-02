@@ -90,10 +90,8 @@ accessible au clavier par construction.
 
 ## Déploiement
 
-Le site est un dossier statique : il se déploie partout.
-
-- **Dokploy** — type de build *Heroku buildpacks*. Le `Procfile` lance `serve dist`.
-- **Netlify** — `netlify.toml` publie `dist/`.
+Le site est déployé sur **Dokploy** (type de build *Heroku buildpacks*) : le `Procfile` lance
+`serve dist`. Chaque push sur `master` déclenche un rebuild via le webhook GitHub.
 
 Les en-têtes de cache sont dans `public/serve.json` (copié vers `dist/` au build) : un an
 d'immutabilité sur les assets hachés, une semaine sur les images, revalidation systématique

@@ -85,7 +85,7 @@ Onglet **Advanced** → **Redirects** → **Add Redirect** :
 | Permanent | activé (301) |
 
 Cette règle est volontairement **hors du code** : le même build reste ainsi déployable
-ailleurs sans modification (c'est `netlify.toml` qui porte l'équivalent côté Netlify).
+ailleurs sans modification.
 
 ### DNS
 
@@ -143,10 +143,3 @@ Une fois le CMS et le déploiement en place :
 
 Si le build échoue, le message d'erreur pointe le champ fautif : c'est le garde-fou Zod qui
 empêche une saisie invalide de partir en production.
-
----
-
-## Netlify (cible secondaire)
-
-`netlify.toml` est à jour (`publish = "dist"`, Node 22). Le même build s'y déploie sans
-modification — utile comme filet si Dokploy est indisponible.
