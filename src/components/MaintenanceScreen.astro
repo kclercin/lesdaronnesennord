@@ -1,0 +1,91 @@
+---
+import Logo from './icons/Logo.astro'
+import Sparkle from './icons/Sparkle.astro'
+
+interface Props {
+  message?: string
+}
+const { message = 'Projet en gestation' } = Astro.props
+---
+
+<main class="maintenance">
+  <div class="halo" aria-hidden="true"></div>
+  <div class="deco deco-1"><Sparkle size={34} color="#E8BE36" /></div>
+  <div class="deco deco-2"><Sparkle size={22} color="#1B1A17" /></div>
+  <div class="deco deco-3"><Sparkle size={28} color="#E8BE36" /></div>
+
+  <div class="contenu rc-rise">
+    <div class="logo">
+      <Logo height={520} prioritaire />
+    </div>
+    <h1 class="message">{message}</h1>
+  </div>
+</main>
+
+<style>
+  .maintenance {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    padding: 32px 20px;
+    text-align: center;
+    overflow: hidden;
+  }
+  .halo {
+    position: absolute;
+    left: 50%;
+    top: 45%;
+    transform: translate(-50%, -50%);
+    width: min(720px, 110vw);
+    aspect-ratio: 1;
+    background: radial-gradient(circle, rgba(214, 178, 52, 0.32), rgba(214, 178, 52, 0) 68%);
+  }
+  .contenu {
+    position: relative;
+    z-index: 1;
+  }
+  .logo :global(img) {
+    width: min(520px, 82vw);
+    height: auto;
+    margin: 0 auto;
+  }
+  .message {
+    margin-top: clamp(4px, 1vw, 12px);
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: clamp(34px, 6vw, 64px);
+    line-height: 1;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--or-fonce);
+  }
+  .deco {
+    position: absolute;
+    animation: floaty 6s ease-in-out infinite;
+  }
+  .deco-1 {
+    --r: -12deg;
+    left: 14%;
+    top: 20%;
+  }
+  .deco-2 {
+    --r: 10deg;
+    right: 16%;
+    top: 30%;
+    animation-delay: -2s;
+  }
+  .deco-3 {
+    --r: 8deg;
+    right: 22%;
+    bottom: 16%;
+    animation-delay: -4s;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .deco,
+    .contenu {
+      animation: none;
+    }
+  }
+</style>

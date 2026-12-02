@@ -2,6 +2,8 @@
 // src/components/Layout.astro
 import SiteHeader from './SiteHeader.astro'
 import SiteFooter from './SiteFooter.astro'
+import MaintenanceScreen from './MaintenanceScreen.astro'
+import { site } from '../lib/site'
 import '../styles/global.css'
 
 interface Props {
@@ -34,11 +36,17 @@ const { titre, description, active = '' } = Astro.props
     />
   </head>
   <body>
-    <div class="page">
-      <SiteHeader active={active} />
-      <slot />
-      <SiteFooter />
-    </div>
+    {
+      site.maintenance.actif ? (
+        <MaintenanceScreen message={site.maintenance.message} />
+      ) : (
+        <div class="page">
+          <SiteHeader active={active} />
+          <slot />
+          <SiteFooter />
+        </div>
+      )
+    }
   </body>
 </html>
 

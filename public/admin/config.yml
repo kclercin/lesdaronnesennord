@@ -18,6 +18,20 @@ collections:
         file: src/content/site.json
         format: json
         fields:
+          - label: 'Mode maintenance'
+            name: maintenance
+            widget: object
+            hint: "Remplace tout le site par une page avec le logo et un message. La mise en ligne prend 1 à 2 minutes après l'enregistrement, que ce soit pour activer ou désactiver."
+            fields:
+              - label: 'Mettre le site en maintenance'
+                name: actif
+                widget: boolean
+                default: false
+              - label: 'Message affiché'
+                name: message
+                widget: string
+                default: 'Projet en gestation'
+                hint: "Texte affiché sous le logo pendant la maintenance."
           - label: 'Adresse e-mail de contact'
             name: email
             widget: string

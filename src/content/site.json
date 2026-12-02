@@ -1,4 +1,8 @@
 {
+  "maintenance": {
+    "actif": true,
+    "message": "Projet en gestation"
+  },
   "email": "bienvenue@lesdaronnesennord.fr",
   "siteUrl": "https://lesdaronnesennord.fr",
   "zone": "Métropole lilloise · Nord (59)",
